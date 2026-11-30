@@ -17,7 +17,7 @@ export default function () {
   const response = http.get(`${BASE_URL}/api/quotes`);
 
   check(response, {
-    'status is 200': (r) => r.status === 201,
+    'status is 200': (r) => r.status === 200,
     'response is JSON': (r) =>
       r.headers['Content-Type'].includes('application/json'),
     'quotes are returned': (r) =>
