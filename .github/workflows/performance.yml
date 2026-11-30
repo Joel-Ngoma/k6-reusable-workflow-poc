@@ -1,0 +1,14 @@
+name: Performance test
+
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  smoke-test:
+    name: Run k6 smoke test
+    uses: Joel-Ngoma/ci-templates/.github/workflows/reusable-k6.yml@main
+    with:
+      test-script: tests/k6/smoke.js
+      base-url: https://quickpizza.grafana.com
