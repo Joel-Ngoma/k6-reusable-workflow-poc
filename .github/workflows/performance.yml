@@ -8,18 +8,7 @@ on:
 jobs:
   smoke-test:
     name: Run k6 smoke test
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
-
-      - name: Setup k6
-        uses: grafana/setup-k6-action@v1
-
-      - name: Run smoke test
-        uses: grafana/run-k6-action@v1
-        with:
-          path: tests/k6/smoke.js
-        env:
-          BASE_URL: https://quickpizza.grafana.com
+    uses: Joel-Ngoma/ci-templates/.github/workflows/reusable-k6.yml@main
+    with:
+      test-script: tests/k6/smoke.js
+      base-url: https://quickpizza.grafana.com
